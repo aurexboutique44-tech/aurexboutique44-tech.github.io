@@ -608,7 +608,9 @@ renderCart();
     var box=document.getElementById('trackResult');
     if(!num){box.className='track-result show';box.innerHTML='<h3>Entre ton numéro de suivi</h3><p>Colle le numéro reçu par message ou courriel quand ta pièce a été expédiée.<span class="en">Enter your tracking number — paste the number you received when your piece shipped.</span></p>';return;}
     var carrier,url;
-    if(/^AS[0-9A-Z]+US$/.test(num)||/^[A-Z]{2}[0-9]{9}[A-Z]{2}$/.test(num)&&num.slice(-2)==='US'){
+    if(/^INTLCM[A-Z][0-9]{9}$/.test(num)||/^INTCLM[A-Z][0-9]{6,}$/.test(num)){
+      carrier='Intelcom'; url='https://intelcom.ca/en/track-your-package/?tracking-id='+encodeURIComponent(num);
+    }else if(/^AS[0-9A-Z]+US$/.test(num)||/^[A-Z]{2}[0-9]{9}[A-Z]{2}$/.test(num)&&num.slice(-2)==='US'){
       carrier='Asendia'; url='https://track.asendia.com/track/'+encodeURIComponent(num);
     }else if(/^[0-9]{12,16}$/.test(num)||/^[A-Z]{2}[0-9]{9}CA$/.test(num)){
       carrier='Postes Canada / Canada Post'; url='https://www.canadapost-postescanada.ca/track-reperage/en#/search?searchFor='+encodeURIComponent(num);
